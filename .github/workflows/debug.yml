@@ -3,6 +3,8 @@
 name: Debug Actions
 
 on:
+  # this workflow runs manually
+  workflow_dispatch:
   pull_request:
     branches:
       - main
