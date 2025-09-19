@@ -1,0 +1,28 @@
+name: Deploy Website
+
+on:
+  # this workflow runs manually
+  workflow_dispatch:
+  # this workflow also runs when the "npm publish" workflow completes successfully
+  workflow_run:
+    workflows: ["Debug Actions"]
+    types:
+      - completed
+
+env:
+  NODE_VERSION: 20.x
+
+permissions:
+  contents: read
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log Info
+        run: |
+          echo "Workflow triggered by: ${{ github.event_name }}"
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            echo "Triggered by workflow: ${{ github.event.workflow_run.name }}"
+            echo "Workflow run status: ${{ github.event.workflow_run.conclusion }}"
+          fi
